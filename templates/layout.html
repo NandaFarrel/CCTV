@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - AI CCTV System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fa-solid fa-bolt"></i> GS Battery</h3>
+            <p>AI CCTV System</p>
+        </div>  `
+        <ul>
+            <li class="{{ 'active' if active_page == 'statistics' else '' }}">
+                <a href="{{ url_for('statistics') }}"><i class="fas fa-chart-pie"></i> Statistics</a>
+            </li>
+            <li class="{{ 'active' if active_page == 'camera' else '' }}">
+                <a href="{{ url_for('camera') }}"><i class="fas fa-camera"></i> Video Feeds</a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            <span>GS Battery CCTV v1.0</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

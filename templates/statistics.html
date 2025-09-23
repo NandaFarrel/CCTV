@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block title %}Statistics{% endblock %}
+
+{% block content %}
+<header class="main-header">
+    <div class="header-title">
+        <h2><i class="fa-solid fa-chart-pie"></i> Statistics</h2>
+        <p>Real-time analytics and monitoring data</p>
+    </div>
+</header>
+
+<div class="stats-grid-large">
+    <div class="stat-card-large">
+        <h4>Total Detections</h4>
+        <h2 id="total-detections">{{ total_detections }}</h2>
+        <span class="tag green">Real-time tracking</span>
+        <p>Human detections from AI analysis</p>
+        <i class="fas fa-user card-icon"></i>
+    </div>
+    <div class="stat-card-large">
+        <h4>Active Cameras</h4>
+        <h2>1/1</h2>
+        <span class="tag green">100% operational</span>
+        <p>Connected to AI detection system</p>
+        <i class="fas fa-camera card-icon"></i>
+    </div>
+</div>
+
+<div class="content-section">
+    <h3><i class="fas fa-chart-line"></i> Detection Trends</h3>
+    <p>Hourly detection activity</p>
+    <div class="chart-container">
+        <canvas id="detectionTrendChart"></canvas>
+    </div>
+</div>
+
+<div class="content-section">
+    <h3><i class="fas fa-video"></i> Camera Status</h3>
+    <p>Monitor individual camera performance</p>
+     <div class="placeholder">
+        <p>Camera status details will be shown here.</p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
